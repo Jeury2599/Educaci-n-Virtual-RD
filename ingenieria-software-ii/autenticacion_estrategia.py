@@ -151,21 +151,26 @@ class InMemorySessionManager:
         )
         return token
 
-    def user_id_for(self, token: str) -> str | None:
+    def _active_user_id(self, token: str) -> str | None:
+        """Busca la sesión, elimina las vencidas y devuelve su propietario."""
         if not token:
             return None
 
         digest = self._token_digest(token)
-        record = self._sessions.get(digest)
-        if record is None:
+        session = self._sessions.get(digest)
+        if session is None:
             return None
 
-        user_id, expires_at = record
+        user_id, expires_at = session
         if time.monotonic() >= expires_at:
             self._sessions.pop(digest, None)
             return None
 
         return user_id
+
+    def user_id_for(self, token: str) -> str | None:
+        """Devuelve el usuario asociado a una sesión que todavía está activa."""
+        return self._active_user_id(token)
 
     def revoke(self, token: str) -> None:
         if token:

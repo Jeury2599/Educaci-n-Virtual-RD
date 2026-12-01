@@ -1,0 +1,34 @@
+EVIDENCIA DE PRUEBAS - SEMANA 5
+Proyecto: Educación Virtual RD
+Componente: autenticación y sesiones
+Herramienta: Python unittest + Coverage.py
+
+RESULTADO ANTERIOR
+Pruebas: 4
+Aprobadas: 4
+Fallidas: 0
+Cobertura de sentencias del módulo: 93.75 %
+Cobertura de ramas del módulo: 70 %
+
+RESULTADO DESPUÉS DE LA REFACTORIZACIÓN
+Pruebas: 11
+Aprobadas: 11
+Fallidas: 0
+Cobertura de sentencias del módulo: 100 %
+Cobertura de ramas del módulo: 100 %
+
+CASOS COMPROBADOS
+1. Credenciales correctas y creación de sesión.
+2. Contraseña incorrecta.
+3. Cuenta inactiva.
+4. Cierre y revocación de sesión.
+5. Token vacío.
+6. Token inexistente.
+7. Sesión vencida.
+8. Duración de sesión no válida.
+9. Contraseña vacía.
+10. Correo o contraseña vacíos.
+11. Revocación de token vacío.
+
+ALCANCE
+Las pruebas utilizan un repositorio de usuarios simulado y el administrador de sesiones en memoria. No son pruebas de integración con base de datos ni pruebas de una aplicación web desplegada.
