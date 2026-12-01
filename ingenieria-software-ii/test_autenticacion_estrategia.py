@@ -1,5 +1,6 @@
 """Pruebas unitarias del ejemplo de autenticación."""
 import unittest
+from unittest.mock import patch
 
 from autenticacion_estrategia import (
     AuthenticationService,
@@ -66,6 +67,34 @@ class AuthenticationStrategyTests(unittest.TestCase):
             "Clave-de-prueba-2026",
         )
         self.assertIsNone(result)
+
+
+    def test_empty_token_is_rejected(self) -> None:
+        self.assertIsNone(self.sessions.user_id_for(""))
+
+    def test_unknown_token_is_rejected(self) -> None:
+        self.assertIsNone(self.sessions.user_id_for("token-inexistente"))
+
+    def test_expired_session_is_rejected_and_removed(self) -> None:
+        sessions = InMemorySessionManager(ttl_seconds=10)
+        with patch("autenticacion_estrategia.time.monotonic", side_effect=[100.0, 111.0]):
+            token = sessions.create("est-001")
+            self.assertIsNone(sessions.user_id_for(token))
+
+    def test_invalid_session_duration_is_rejected(self) -> None:
+        with self.assertRaises(ValueError):
+            InMemorySessionManager(ttl_seconds=0)
+
+    def test_empty_password_cannot_be_stored(self) -> None:
+        with self.assertRaises(ValueError):
+            create_password_digest("")
+
+    def test_empty_email_or_password_is_rejected(self) -> None:
+        self.assertIsNone(self.service.login("", "Clave-de-prueba-2026"))
+        self.assertIsNone(self.service.login("estudiante@ejemplo.edu.do", ""))
+
+    def test_revoking_empty_token_is_safe(self) -> None:
+        self.sessions.revoke("")
 
     def test_logout_revokes_the_session(self) -> None:
         result = self.service.login(
