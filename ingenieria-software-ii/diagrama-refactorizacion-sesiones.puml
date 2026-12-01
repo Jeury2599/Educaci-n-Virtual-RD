@@ -1,0 +1,23 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+actor "Servicio que solicita
+la sesión" as Caller
+control "user_id_for(token)" as Public
+control "_active_user_id(token)" as Helper
+database "Sesiones en memoria" as Store
+
+Caller -> Public: Consultar usuario asociado
+Public -> Helper: Delegar validación
+Helper -> Helper: Comprobar token
+Helper -> Store: Buscar resumen del token
+alt Sesión inexistente
+  Helper --> Public: None
+else Sesión vencida
+  Helper -> Store: Eliminar registro vencido
+  Helper --> Public: None
+else Sesión vigente
+  Helper --> Public: user_id
+end
+Public --> Caller: Resultado
+@enduml
