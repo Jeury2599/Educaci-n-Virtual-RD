@@ -1,0 +1,77 @@
+name: Integración continua - Educación Virtual RD
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.md'
+      - '**/*.puml'
+      - '.markdownlint-cli2.jsonc'
+      - '.github/workflows/**'
+  pull_request:
+    branches: [main]
+    paths:
+      - '**/*.md'
+      - '**/*.puml'
+      - '.markdownlint-cli2.jsonc'
+      - '.github/workflows/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-educacion-virtual-rd-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validar-documentacion-y-uml:
+    name: Validar documentación y diagramas UML
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener el repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validar formato de archivos Markdown
+        run: npx --yes markdownlint-cli2@0.17.2 "**/*.md"
+
+      - name: Preparar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Instalar Graphviz
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes graphviz
+
+      - name: Descargar PlantUML
+        run: |
+          curl --fail --location --retry 3 \
+            https://github.com/plantuml/plantuml/releases/latest/download/plantuml.jar \
+            --output plantuml.jar
+
+      - name: Comprobar la sintaxis de los diagramas
+        run: java -jar plantuml.jar -checkonly diagramas-uml/
+
+      - name: Generar los diagramas en formato SVG
+        run: |
+          mkdir -p artifacts/uml
+          java -jar plantuml.jar -tsvg -o ../artifacts/uml diagramas-uml/
+          count=$(find artifacts/uml -maxdepth 1 -type f -name '*.svg' | wc -l)
+          echo "Diagramas SVG generados: $count"
+          test "$count" -eq 4
+
+      - name: Publicar los diagramas generados
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagramas-uml-svg
+          path: artifacts/uml/*.svg
+          if-no-files-found: error
+          retention-days: 7

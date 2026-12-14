@@ -68,7 +68,7 @@ El repositorio incluye archivos fuente para cuatro modelos: casos de uso, clases
 
 ## Organización del repositorio
 
-- [documentacion](./documentacion/): guía de organización, registro de cambios y nota técnica de versión.
+- [documentacion](./documentacion/): guía de organización, registro de cambios, nota técnica de versión y configuración de integración continua.
 - [requisitos](./requisitos/): requisitos, historias de usuario y criterios de aceptación.
 - [diagramas-uml](./diagramas-uml/): archivos fuente de los modelos UML.
 - [arquitectura](./arquitectura/): componentes, responsabilidades y comunicación.
@@ -77,6 +77,7 @@ El repositorio incluye archivos fuente para cuatro modelos: casos de uso, clases
 ## Herramientas utilizadas
 
 - **GitHub:** almacenamiento del proyecto, historial de cambios e Issues.
+- **GitHub Actions:** validación continua de los documentos Markdown y de los diagramas PlantUML.
 - **GitHub Projects:** seguimiento visual de las tareas.
 - **PlantUML:** archivos fuente editables de los modelos UML incluidos en este repositorio.
 - **Visual Paradigm Online:** herramienta prevista para revisar o reproducir los modelos y capturar las evidencias requeridas por la asignatura.
@@ -89,12 +90,13 @@ El repositorio incluye archivos fuente para cuatro modelos: casos de uso, clases
 3. Se incorporaron fuentes de cuatro modelos UML para representar el sistema.
 4. Se documentó la arquitectura cliente-servidor y la comunicación entre frontend, backend y base de datos.
 5. Se revisaron las descripciones de los Issues y se cerraron las tareas correspondientes a la fase de análisis y documentación.
+6. Se incorporó un flujo de GitHub Actions para validar Markdown y comprobar los diagramas PlantUML en cada cambio relevante.
 
 El detalle de estos avances está en [documentacion/registro-de-cambios.md](./documentacion/registro-de-cambios.md). El listado de tareas y el alcance de sus cierres está en [documentacion/seguimiento-issues.md](./documentacion/seguimiento-issues.md).
 
 ## Estado actual
 
-La documentación inicial y el modelado están organizados en el repositorio. Los Issues se cerraron para reflejar que su definición documental quedó atendida. Todavía queda pendiente implementar el frontend, el backend y la base de datos, además de probar las funciones con casos reales. Por eso, el proyecto no se presenta como una plataforma operativa.
+La documentación inicial y el modelado están organizados en el repositorio. Se añadió un flujo de integración continua para revisar la consistencia de los archivos Markdown y la sintaxis de los diagramas UML. Los Issues se cerraron para reflejar que su definición documental quedó atendida. Todavía queda pendiente implementar el frontend, el backend y la base de datos, además de probar las funciones con casos reales. Por eso, el proyecto no se presenta como una plataforma operativa.
 
 ## Versión documental
 
