@@ -41,7 +41,16 @@ Durante la primera ejecución real, la revisión de Markdown terminó correctame
 
 ## Resultados de ejecución
 
-Este apartado se completará con el estado, la fecha y el enlace de la ejecución real generada por GitHub Actions. No se considera válida una captura recreada ni una ejecución que no aparezca en el historial del repositorio.
+La primera ejecución (run #1) completó la validación Markdown, pero falló en la comprobación PlantUML porque el diagrama de casos de uso contenía una etiqueta multilínea sin el salto de línea escapado. El archivo se corrigió y el flujo se ajustó para comprobar cada diagrama individualmente. El segundo intento fue cancelado al publicarse una actualización más reciente mientras se realizaban las correcciones.
+
+La tercera ejecución (run #3, commit `c99566cf324ef2035f53800cb4c16c6fe8666c2b`) terminó con conclusión `success`. Markdown, preparación de Java, instalación de Graphviz, descarga de PlantUML, comprobación de los cuatro archivos fuente, generación SVG y publicación del artefacto finalizaron correctamente.
+
+- Ejecución: https://github.com/Jeury2599/Educaci-n-Virtual-RD/actions/runs/49184716198
+- Artefacto publicado: `diagramas-uml-svg` (cuatro diagramas SVG).
+- Identificador del artefacto: `16705692548`.
+- Retención configurada: siete días; expiración indicada por GitHub: 21 de diciembre de 2026 a las 00:24 UTC.
+
+La evidencia definitiva se consulta en el historial de GitHub Actions. Allí se observan los pasos completados y se puede descargar el artefacto mientras permanezca dentro del período de retención.
 
 ## Aporte al proceso de desarrollo
 

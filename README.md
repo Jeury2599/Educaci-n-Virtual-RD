@@ -68,7 +68,7 @@ El repositorio incluye archivos fuente para cuatro modelos: casos de uso, clases
 
 ## Organización del repositorio
 
-- [documentacion](./documentacion/): guía de organización, registro de cambios, nota técnica de versión y configuración de integración continua.
+- [documentacion](./documentacion/): guía de organización, registro de cambios, nota técnica de versión e [informe de integración continua](./documentacion/integracion-continua.md).
 - [requisitos](./requisitos/): requisitos, historias de usuario y criterios de aceptación.
 - [diagramas-uml](./diagramas-uml/): archivos fuente de los modelos UML.
 - [arquitectura](./arquitectura/): componentes, responsabilidades y comunicación.
