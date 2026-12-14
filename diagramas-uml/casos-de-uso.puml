@@ -13,8 +13,7 @@ rectangle "Educación Virtual RD" {
   usecase "Organizar contenido del curso" as UC6
   usecase "Preparar evaluaciones" as UC7
   usecase "Gestionar usuarios y cursos" as UC8
-  usecase "Publicar en foro
-(función propuesta)" as UC9
+  usecase "Publicar en foro\\n(función propuesta)" as UC9
 }
 
 Estudiante --> UC1

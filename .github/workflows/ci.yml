@@ -58,7 +58,13 @@ jobs:
             --output plantuml.jar
 
       - name: Comprobar la sintaxis de los diagramas
-        run: java -jar plantuml.jar -checkonly diagramas-uml/
+        run: |
+          files=(diagramas-uml/*.puml)
+          test "${#files[@]}" -eq 4
+          for file in "${files[@]}"; do
+            echo "Comprobando $file"
+            java -jar plantuml.jar -checkonly "$file"
+          done
 
       - name: Generar los diagramas en formato SVG
         run: |

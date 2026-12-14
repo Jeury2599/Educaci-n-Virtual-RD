@@ -37,6 +37,8 @@ La ejecución se considera satisfactoria cuando se cumplen las siguientes condic
 
 Si una validación falla, el trabajo termina con error y el detalle queda disponible en los registros de la ejecución. El cambio debe corregirse antes de considerarlo validado.
 
+Durante la primera ejecución real, la revisión de Markdown terminó correctamente, pero PlantUML detectó un error en el diagrama de casos de uso. Se corrigió el texto multilínea de la etiqueta del caso de uso para utilizar el salto de línea escapado que admite PlantUML. También se ajustó el flujo para revisar cada archivo `.puml` por separado, de modo que los registros identifiquen el diagrama que se está comprobando. La segunda ejecución permite verificar la corrección.
+
 ## Resultados de ejecución
 
 Este apartado se completará con el estado, la fecha y el enlace de la ejecución real generada por GitHub Actions. No se considera válida una captura recreada ni una ejecución que no aparezca en el historial del repositorio.
