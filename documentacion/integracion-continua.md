@@ -53,7 +53,7 @@ En la cuarta ejecución se verificó lo siguiente:
 - GitHub Actions publicó el artefacto `diagramas-uml-svg` (14 007 bytes).
 - Artefacto de la ejecución #4: ID `16705377216`; expiración indicada por GitHub: 21 de diciembre de 2026 a las 00:25 UTC.
 
-En los registros de la cuarta ejecución apareció una advertencia sobre el retiro del runtime Node.js 20 utilizado por versiones anteriores de algunas acciones. Para mantener el flujo actualizado, se elevaron las versiones de las acciones principales: `actions/checkout@v7`, `actions/setup-node@v7`, `actions/setup-java@v6` y `actions/upload-artifact@v7`. La siguiente ejecución comprueba también este ajuste de mantenimiento.
+En los registros de la cuarta ejecución apareció una advertencia sobre el retiro del runtime Node.js 20 utilizado por versiones anteriores de algunas acciones. Para mantener el flujo actualizado, se elevaron las versiones de las acciones principales: `actions/checkout@v7`, `actions/setup-node@v7`, `actions/setup-java@v6` y `actions/upload-artifact@v7`. La quinta ejecución (run #5, commit `668ad4b05703b55b0e6a17319f0d96166108efa8`) comprobó también este ajuste y terminó con conclusión `success`; todos los pasos finalizaron correctamente.
 
 - Ejecución #3: https://github.com/Jeury2599/Educaci-n-Virtual-RD/actions/runs/49184716198
 - Ejecución #4: https://github.com/Jeury2599/Educaci-n-Virtual-RD/actions/runs/49184834713
@@ -65,3 +65,5 @@ La evidencia definitiva se consulta en el historial de GitHub Actions. Allí se 
 La automatización evita depender únicamente de una revisión manual para detectar errores de formato o diagramas con sintaxis incorrecta. También establece una comprobación repetible para cada modificación, conserva los resultados de los diagramas y permite revisar el estado del cambio antes de incorporarlo a la rama principal.
 
 Este flujo es una primera práctica de integración continua y gestión de configuración. Cuando se implementen el frontend, el backend y la base de datos, deberá ampliarse con compilación, pruebas unitarias, pruebas de integración, análisis de dependencias y controles de seguridad apropiados para las tecnologías que se seleccionen.
+
+- Ejecución #5: https://github.com/Jeury2599/Educaci-n-Virtual-RD/actions/runs/49184940173
