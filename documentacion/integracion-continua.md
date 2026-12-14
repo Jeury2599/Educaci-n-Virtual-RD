@@ -43,12 +43,20 @@ Durante la primera ejecución real, la revisión de Markdown terminó correctame
 
 La primera ejecución (run #1) completó la validación Markdown, pero falló en la comprobación PlantUML porque el diagrama de casos de uso contenía una etiqueta multilínea sin el salto de línea escapado. El archivo se corrigió y el flujo se ajustó para comprobar cada diagrama individualmente. El segundo intento fue cancelado al publicarse una actualización más reciente mientras se realizaban las correcciones.
 
-La tercera ejecución (run #3, commit `c99566cf324ef2035f53800cb4c16c6fe8666c2b`) terminó con conclusión `success`. Markdown, preparación de Java, instalación de Graphviz, descarga de PlantUML, comprobación de los cuatro archivos fuente, generación SVG y publicación del artefacto finalizaron correctamente.
+La tercera ejecución (run #3) terminó con conclusión `success` y publicó el conjunto de diagramas SVG. La cuarta ejecución (run #4, commit `0e0b3aa22efcd04e92ab7cdd6ebadf42a90fa2e7`) volvió a validar el contenido después de fijar PlantUML en la versión `1.2026.10` y registrar los resultados en esta documentación. También terminó con conclusión `success`.
 
-- Ejecución: https://github.com/Jeury2599/Educaci-n-Virtual-RD/actions/runs/49184716198
-- Artefacto publicado: `diagramas-uml-svg` (cuatro diagramas SVG).
-- Identificador del artefacto: `16705692548`.
-- Retención configurada: siete días; expiración indicada por GitHub: 21 de diciembre de 2026 a las 00:24 UTC.
+En la cuarta ejecución se verificó lo siguiente:
+
+- `markdownlint-cli2` revisó 16 archivos Markdown y reportó cero errores.
+- PlantUML comprobó individualmente los cuatro archivos `.puml`.
+- Se generaron exactamente cuatro diagramas SVG.
+- GitHub Actions publicó el artefacto `diagramas-uml-svg` (14 007 bytes).
+- Artefacto de la ejecución #4: ID `16705377216`; expiración indicada por GitHub: 21 de diciembre de 2026 a las 00:25 UTC.
+
+En los registros de la cuarta ejecución apareció una advertencia sobre el retiro del runtime Node.js 20 utilizado por versiones anteriores de algunas acciones. Para mantener el flujo actualizado, se elevaron las versiones de las acciones principales: `actions/checkout@v7`, `actions/setup-node@v7`, `actions/setup-java@v6` y `actions/upload-artifact@v7`. La siguiente ejecución comprueba también este ajuste de mantenimiento.
+
+- Ejecución #3: https://github.com/Jeury2599/Educaci-n-Virtual-RD/actions/runs/49184716198
+- Ejecución #4: https://github.com/Jeury2599/Educaci-n-Virtual-RD/actions/runs/49184834713
 
 La evidencia definitiva se consulta en el historial de GitHub Actions. Allí se observan los pasos completados y se puede descargar el artefacto mientras permanezca dentro del período de retención.
 
