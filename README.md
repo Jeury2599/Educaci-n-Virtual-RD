@@ -68,11 +68,15 @@ El repositorio incluye archivos fuente para cuatro modelos: casos de uso, clases
 
 ## Organización del repositorio
 
-- [documentacion](./documentacion/): guía de organización, registro de cambios, nota técnica de versión e [informe de integración continua](./documentacion/integracion-continua.md).
+- [documentacion](./documentacion/): guía de organización, registro de cambios, nota técnica de versión e informes de [integración continua](./documentacion/integracion-continua.md) y [gestión de configuración](./documentacion/gestion-de-configuracion.md).
 - [requisitos](./requisitos/): requisitos, historias de usuario y criterios de aceptación.
 - [diagramas-uml](./diagramas-uml/): archivos fuente de los modelos UML.
 - [arquitectura](./arquitectura/): componentes, responsabilidades y comunicación.
 - [evidencias](./evidencias/): guía para organizar capturas y enlaces de verificación.
+
+## Flujo de contribución
+
+Las reglas para trabajar con ramas, commits y Pull Requests están documentadas en [CONTRIBUTING.md](./CONTRIBUTING.md). La versión documental vigente se consulta en [VERSION](./VERSION).
 
 ## Herramientas utilizadas
 
