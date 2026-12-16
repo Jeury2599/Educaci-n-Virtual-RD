@@ -9,6 +9,7 @@ Este registro resume los principales avances de la fase de análisis y documenta
 | 3 | Modelado del sistema | Se incorporaron archivos fuente de casos de uso, clases, secuencia y actividades. |
 | 4 | Definición de arquitectura | Se describieron las responsabilidades del frontend, backend, API y base de datos. |
 | 5 | Seguimiento mediante Issues | Se revisaron las descripciones y se cerraron las tareas de definición documental atendidas. |
+| 6 | Gestión de configuración (semana 7) | Se documentó una estrategia de ramas, commits descriptivos, Pull Requests y control de versiones. |
 
 ## Alcance de estos cambios
 
