@@ -35,7 +35,10 @@ jobs:
       - name: Preparar Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: '24'
+
+      - name: Registrar versión de Node.js
+        run: node --version
 
       - name: Validar formato de archivos Markdown
         run: npx --yes markdownlint-cli2@0.17.2 "**/*.md"
