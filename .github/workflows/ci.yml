@@ -49,10 +49,8 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Instalar Graphviz
-        run: |
-          sudo apt-get update
-          sudo apt-get install --yes graphviz
+      - name: Seleccionar motor Smetana
+        run: echo "Se utilizará el motor Smetana integrado en PlantUML, sin instalar Graphviz."
 
       - name: Descargar PlantUML
         run: |
@@ -66,13 +64,13 @@ jobs:
           test "${#files[@]}" -eq 4
           for file in "${files[@]}"; do
             echo "Comprobando $file"
-            java -jar plantuml.jar -checkonly "$file"
+            java -jar plantuml.jar -Playout=smetana -checkonly "$file"
           done
 
       - name: Generar los diagramas en formato SVG
         run: |
           mkdir -p artifacts/uml
-          java -jar plantuml.jar -tsvg -o ../artifacts/uml diagramas-uml/
+          java -jar plantuml.jar -Playout=smetana -tsvg -o ../artifacts/uml diagramas-uml/
           count=$(find artifacts/uml -maxdepth 1 -type f -name '*.svg' | wc -l)
           echo "Diagramas SVG generados: $count"
           test "$count" -eq 4
