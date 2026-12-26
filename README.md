@@ -96,7 +96,7 @@ Las reglas para trabajar con ramas, commits y Pull Requests están documentadas 
 5. Se revisaron las descripciones de los Issues y se cerraron las tareas correspondientes a la fase de análisis y documentación.
 6. Se incorporó un flujo de GitHub Actions para validar Markdown y comprobar los diagramas PlantUML en cada cambio relevante.
 
-El detalle de estos avances está en [documentacion/registro-de-cambios.md](./documentacion/registro-de-cambios.md). El listado de tareas y el alcance de sus cierres está en [documentacion/seguimiento-issues.md](./documentacion/seguimiento-issues.md).
+El detalle de estos avances está en [documentacion/registro-de-cambios.md](./documentacion/registro-de-cambios.md). El listado de tareas y el alcance de sus cierres está en [documentacion/seguimiento-issues.md](./documentacion/seguimiento-issues.md).\n\nLa práctica de monitoreo y optimización del flujo de validación está documentada en [documentacion/monitoreo-y-optimizacion.md](./documentacion/monitoreo-y-optimizacion.md).
 
 ## Estado actual
 
