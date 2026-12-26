@@ -96,6 +96,7 @@ La ejecución **#10** terminó con conclusión `success`. Los pasos de validaci�
 - [Ejecución optimizada #10](https://github.com/Jeury2599/Educaci-n-Virtual-RD/actions/runs/51873419027)
 - [Artefacto diagramas-uml-svg](https://github.com/Jeury2599/Educaci-n-Virtual-RD/actions/runs/51873419027/artifacts/17881329880)
 - [Verificación del repositorio después de publicar esta documentación: ejecución #12](https://github.com/Jeury2599/Educaci-n-Virtual-RD/actions/runs/51873595966)
+- [Verificación final del informe actualizado: ejecución #13](https://github.com/Jeury2599/Educaci-n-Virtual-RD/actions/runs/51873754208)
 - [Configuración actual del flujo](../.github/workflows/ci.yml)
 
 ## 8. Limitaciones y próximo paso
